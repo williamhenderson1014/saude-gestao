@@ -1,65 +1,205 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import Link from 'next/link';
+import {
+  CalendarIcon,
+  UsersIcon,
+  CurrencyIcon,
+  DocumentIcon,
+  BoxIcon,
+  ClipboardIcon,
+  TrendUpIcon,
+  AlertIcon,
+  ChevronRightIcon,
+  ClockIcon,
+} from '@/components/icons';
+import { getDashboardStats, appointments, billingGuides, inventoryItems, formatCurrency } from '@/data/mockData';
+
+export default function Dashboard() {
+  const stats = getDashboardStats();
+
+  const statCards = [
+    { title: 'Consultas Hoje', value: stats.todayAppointments, icon: CalendarIcon, color: 'primary', href: '/agendamento' },
+    { title: 'Receita do Mês', value: formatCurrency(stats.monthRevenue), icon: CurrencyIcon, color: 'secondary', href: '/financeiro' },
+    { title: 'Guias Pendentes', value: stats.pendingBillings, icon: DocumentIcon, color: 'accent', href: '/faturamento' },
+    { title: 'Estoque Baixo', value: stats.lowStockItems, icon: BoxIcon, color: 'red', href: '/estoque' },
+  ];
+
+  const getStatusBadge = (status: string) => {
+    const styles: Record<string, string> = {
+      confirmed: 'bg-green-100 text-green-700',
+      scheduled: 'bg-blue-100 text-blue-700',
+      in_progress: 'bg-yellow-100 text-yellow-700',
+      completed: 'bg-gray-100 text-gray-700',
+      cancelled: 'bg-red-100 text-red-700',
+    };
+    const labels: Record<string, string> = {
+      confirmed: 'Confirmado',
+      scheduled: 'Agendado',
+      in_progress: 'Em Atendimento',
+      completed: 'Concluído',
+      cancelled: 'Cancelado',
+    };
+    return { style: styles[status] || 'bg-gray-100 text-gray-700', label: labels[status] || status };
+  };
+
+  const getBillingStatusBadge = (status: string) => {
+    const styles: Record<string, string> = {
+      pending: 'bg-yellow-100 text-yellow-700',
+      sent: 'bg-blue-100 text-blue-700',
+      approved: 'bg-green-100 text-green-700',
+      denied: 'bg-red-100 text-red-700',
+    };
+    const labels: Record<string, string> = {
+      pending: 'Pendente',
+      sent: 'Enviada',
+      approved: 'Aprovada',
+      denied: 'Glosada',
+    };
+    return { style: styles[status] || 'bg-gray-100 text-gray-700', label: labels[status] || status };
+  };
+
+  const todayAppointments = appointments.filter(a => a.date === '2026-03-18');
+  const lowStockItems = inventoryItems.filter(i => i.currentStock < i.minStock);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="space-y-8">
+      {/* Header */}
+      <div>
+        <h1 className="text-2xl font-bold text-dark-900">Dashboard</h1>
+        <p className="text-dark-500 mt-1">Bem-vindo ao SaúdeGestão - Visão geral do sistema</p>
+      </div>
+
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {statCards.map((stat, index) => (
+          <Link
+            key={index}
+            href={stat.href}
+            className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="flex items-start justify-between">
+              <div>
+                <p className="text-dark-500 text-sm">{stat.title}</p>
+                <p className="text-2xl font-bold text-dark-900 mt-1">{stat.value}</p>
+              </div>
+              <div className={`w-12 h-12 bg-${stat.color}-50 rounded-xl flex items-center justify-center`}>
+                <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {/* Alerts */}
+      {lowStockItems.length > 0 && (
+        <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+          <div className="flex items-center gap-3">
+            <AlertIcon className="w-6 h-6 text-red-600" />
+            <div>
+              <p className="font-medium text-red-800">Alerta de Estoque</p>
+              <p className="text-sm text-red-600">
+                {lowStockItems.length} item(ns) abaixo do estoque mínimo: {lowStockItems.map(i => i.name).join(', ')}
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Today's Appointments */}
+        <div className="bg-white rounded-xl shadow-sm">
+          <div className="flex items-center justify-between p-6 border-b border-gray-100">
+            <h2 className="text-lg font-semibold text-dark-900">Agenda de Hoje</h2>
+            <Link href="/agendamento" className="text-primary-600 text-sm font-medium hover:underline flex items-center gap-1">
+              Ver tudo <ChevronRightIcon className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="divide-y divide-gray-50">
+            {todayAppointments.slice(0, 5).map((apt) => {
+              const badge = getStatusBadge(apt.status);
+              return (
+                <div key={apt.id} className="p-4 hover:bg-gray-50">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2 text-dark-500">
+                        <ClockIcon className="w-4 h-4" />
+                        <span className="text-sm font-medium">{apt.time}</span>
+                      </div>
+                      <div>
+                        <p className="font-medium text-dark-900">{apt.patientName}</p>
+                        <p className="text-sm text-dark-500">{apt.doctorName} - {apt.specialty}</p>
+                      </div>
+                    </div>
+                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${badge.style}`}>
+                      {badge.label}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+            {todayAppointments.length === 0 && (
+              <div className="p-8 text-center text-dark-500">
+                Nenhuma consulta agendada para hoje
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Billing Status */}
+        <div className="bg-white rounded-xl shadow-sm">
+          <div className="flex items-center justify-between p-6 border-b border-gray-100">
+            <h2 className="text-lg font-semibold text-dark-900">Faturamento Recente</h2>
+            <Link href="/faturamento" className="text-primary-600 text-sm font-medium hover:underline flex items-center gap-1">
+              Ver tudo <ChevronRightIcon className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="divide-y divide-gray-50">
+            {billingGuides.slice(0, 5).map((guide) => {
+              const badge = getBillingStatusBadge(guide.status);
+              return (
+                <div key={guide.id} className="p-4 hover:bg-gray-50">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="font-medium text-dark-900">{guide.guideNumber}</p>
+                      <p className="text-sm text-dark-500">{guide.patientName} - {guide.healthInsurance}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-medium text-dark-900">{formatCurrency(guide.totalValue)}</p>
+                      <span className={`px-2 py-1 text-xs font-medium rounded-full ${badge.style}`}>
+                        {badge.label}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="bg-white rounded-xl p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-dark-900 mb-4">Ações Rápidas</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <Link href="/recepcao" className="flex flex-col items-center gap-2 p-4 bg-primary-50 rounded-xl hover:bg-primary-100 transition-colors">
+            <UsersIcon className="w-8 h-8 text-primary-600" />
+            <span className="text-sm font-medium text-primary-700">Novo Paciente</span>
+          </Link>
+          <Link href="/agendamento" className="flex flex-col items-center gap-2 p-4 bg-secondary-50 rounded-xl hover:bg-secondary-100 transition-colors">
+            <CalendarIcon className="w-8 h-8 text-secondary-600" />
+            <span className="text-sm font-medium text-secondary-700">Agendar Consulta</span>
+          </Link>
+          <Link href="/prontuario" className="flex flex-col items-center gap-2 p-4 bg-accent-50 rounded-xl hover:bg-accent-100 transition-colors">
+            <ClipboardIcon className="w-8 h-8 text-accent-600" />
+            <span className="text-sm font-medium text-accent-700">Prontuário</span>
+          </Link>
+          <Link href="/faturamento" className="flex flex-col items-center gap-2 p-4 bg-gray-100 rounded-xl hover:bg-gray-200 transition-colors">
+            <DocumentIcon className="w-8 h-8 text-dark-600" />
+            <span className="text-sm font-medium text-dark-700">Nova Guia</span>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

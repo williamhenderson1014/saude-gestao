@@ -1,0 +1,101 @@
+================================================================================
+                    PROPOSTA COMERCIAL - SISTEMA SAÚDEGESTÃO
+                    Sistema de Gestão para Clínicas e Hospitais
+================================================================================
+
+APRESENTAÇÃO
+------------
+O SaúdeGestão é um sistema completo de gestão para estabelecimentos de saúde,
+desenvolvido com tecnologias modernas e em conformidade com os padrões
+brasileiros do setor (TISS, TUSS, SUS, CID-10, SIGTAP).
+
+MÓDULOS INCLUSOS
+----------------
+
+1. RECEPÇÃO
+   - Cadastro completo de pacientes
+   - Busca por nome ou CPF
+   - Gestão de convênios
+   - Histórico de atendimentos
+
+2. AGENDAMENTO
+   - Agenda visual por médico
+   - Visualização diária/semanal
+   - Confirmação de consultas
+   - Tipos: consulta, retorno, exame, procedimento
+
+3. PRONTUÁRIO ELETRÔNICO
+   - Anamnese e evolução clínica
+   - Prescrições médicas
+   - Solicitação de exames
+   - Classificação CID-10
+
+4. FATURAMENTO TISS
+   - Guias de consulta
+   - Guias SP/SADT
+   - Procedimentos TUSS
+   - Exportação XML TISS
+
+5. FINANCEIRO
+   - Controle de receitas e despesas
+   - Contas a pagar e receber
+   - Fluxo de caixa
+   - Relatórios financeiros
+
+6. ESTOQUE
+   - Controle de medicamentos
+   - Materiais e equipamentos
+   - Alertas de estoque baixo
+   - Controle de validade e lotes
+
+7. MÓDULO SUS
+   - BPA (Boletim de Produção Ambulatorial)
+   - APAC (Alta Complexidade)
+   - AIH (Internação)
+   - Procedimentos SIGTAP
+
+8. RELATÓRIOS
+   - Dashboard com KPIs
+   - Relatório de atendimentos
+   - Análise financeira
+   - Produção por convênio
+
+9. CONFIGURAÇÕES
+   - Dados da clínica (CNES, CNPJ)
+   - Gestão de usuários
+   - Perfis de acesso
+   - Backup e segurança
+
+TECNOLOGIAS UTILIZADAS
+----------------------
+- Next.js 16 (React Framework)
+- TypeScript
+- Tailwind CSS
+- Arquitetura moderna e responsiva
+
+CARACTERÍSTICAS TÉCNICAS
+------------------------
+✓ Interface 100% responsiva (desktop, tablet, mobile)
+✓ Design moderno e intuitivo
+✓ Padrão visual consistente
+✓ Pronto para integração com backend
+✓ Conformidade com normas ANS (TISS/TUSS)
+✓ Suporte a padrões SUS (SIGTAP, BPA, APAC)
+
+DEMONSTRAÇÃO
+------------
+Acesse: [URL do deploy]
+
+CONSIDERAÇÕES
+-------------
+Este é um sistema de demonstração (frontend) que apresenta todas as interfaces
+e funcionalidades do sistema. Para ambiente de produção, é necessário:
+- Desenvolvimento do backend/API
+- Banco de dados
+- Integrações com operadoras
+- Certificação TISS
+
+================================================================================
+                    DESENVOLVIDO COM TECNOLOGIA DE PONTA
+                        Qualidade e Inovação em Saúde
+================================================================================
